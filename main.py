@@ -23,16 +23,16 @@ def confess() -> str:
     return CONFESSION
 
 
+def confession_length() -> int:
+    """Report how much of the allowance the truth actually uses."""
+    return len(confess())
+
+
 def file_it() -> None:
     """Drop the confession in the judge's tray and echo it."""
     IN_TRAY.parent.mkdir(parents=True, exist_ok=True)
     IN_TRAY.write_text(confess(), encoding="utf-8")
     print(confess())
-
-
-def confession_length() -> int:
-    """Report how much of the allowance the truth actually uses."""
-    return len(confess())
 
 
 if __name__ == "__main__":
