@@ -1,39 +1,40 @@
-"""The honest excuse: three finals, 214 quick questions, no work.
+"""A deadline excuse with the varnish stripped off.
 
-This file carries that confession as a single line, checks it
-against the roomier gate, and files it where the judge reads.
+Monday optimism, three ceremonial renames, a blizzard of tiny
+questions, and a Thursday meeting that finally forced the start.
 """
 from pathlib import Path
 
-# Honest-excuse gate: two hundred eighty characters of truth.
-ALLOWANCE = 280
-IN_TRAY = Path("/output/entry.txt")
-
-CONFESSION = (
+CEILING = 280
+DESTINATION = Path("/output/entry.txt")
+WEEK = (
     "Honestly, I opened the file Monday, renamed it 'final' three times, answered 214 'quick questions,' "
     "and only started the actual work after Thursday's meeting about why it wasn't done."
 )
 
 
-def confess() -> str:
-    """Own up, provided the confession fits the allowance."""
-    if len(CONFESSION) > ALLOWANCE:
-        raise ValueError(f"confession runs {len(CONFESSION)} chars; gate is {ALLOWANCE}")
-    assert CONFESSION.count("final") == 1, "one file, however many renames"
-    return CONFESSION
+def audited_excuse() -> str:
+    """Return the excuse after checking the gate and the joke."""
+    overflow = len(WEEK) - CEILING
+    if overflow > 0:
+        raise ValueError(f"excuse overflows the gate by {overflow} characters")
+    weekdays = [day for day in ("Monday", "Thursday") if day in WEEK]
+    if len(weekdays) != 2:
+        raise ValueError("both bookend weekdays must survive the edit")
+    return WEEK
 
 
-def confession_length() -> int:
-    """Report how much of the allowance the truth actually uses."""
-    return len(confess())
+def headroom() -> int:
+    """Characters still spare under the ceiling, for the record."""
+    return CEILING - len(audited_excuse())
 
 
-def file_it() -> None:
-    """Drop the confession in the judge's tray and echo it."""
-    IN_TRAY.parent.mkdir(parents=True, exist_ok=True)
-    IN_TRAY.write_text(confess(), encoding="utf-8")
-    print(confess())
+def deliver() -> None:
+    """Write the audited excuse where the judge will find it."""
+    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
+    DESTINATION.write_text(audited_excuse(), encoding="utf-8")
+    print(audited_excuse())
 
 
 if __name__ == "__main__":
-    file_it()
+    deliver()
